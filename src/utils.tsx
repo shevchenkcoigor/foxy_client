@@ -40,9 +40,9 @@ export const fetchData = async (
                 Authorization: `Bearer ${localStorage.getItem('auth')}`,
             },
         });
-        const isJson =
-            response.headers['content-type']?.includes('application/json') ??
-            false;
+        const isJson = String(response.headers['content-type'] ?? '').includes(
+            'application/json'
+        );
         if (!isJson) {
             throw new Error('Response is not JSON.');
         }
