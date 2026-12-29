@@ -1,0 +1,17 @@
+# Update pull requests. There is no CI yet (#67), so check them by hand; they do not merge by themselves.
+# Minor and patch updates come as one pull request per ecosystem; a major update gets its own.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    ignore:
+      # the types follow the Node version the project runs on; raise both together
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
+    groups:
+      minor-and-patch: { update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      minor-and-patch: { update-types: [minor, patch] }
