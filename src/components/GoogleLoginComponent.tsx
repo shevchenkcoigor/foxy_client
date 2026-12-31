@@ -59,7 +59,7 @@ const GoogleLoginComponent: React.FC = () => {
                         { credentials: credential },
                         true
                     );
-                    setUserAndStore(_user);
+                    // The basket requests read the token from storage.
                     setAuthAndStore(credential);
 
                     const responseBasketGet = await fetchData(
@@ -90,8 +90,12 @@ const GoogleLoginComponent: React.FC = () => {
                         setBasketItemsAndStore(responseBasketItems.data);
                     }
                     setBasketAndStore(_basket);
+                    // Last: once there is a user, the header drops this
+                    // component together with its popup.
+                    setUserAndStore(_user);
                     setShowLoginPopupAndStore(false);
                 } catch (error) {
+                    setAuthAndStore(null);
                     setErrorMessage(`Error fetching data: ${error}`);
                 }
             }}

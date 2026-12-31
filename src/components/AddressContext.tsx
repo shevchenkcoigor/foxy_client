@@ -33,6 +33,27 @@ export const AddressContext = React.createContext<{
     },
 });
 
+/** The address a buyer starts from when none is saved. */
+function emptyAddress(): AddressType {
+    return {
+        id: 0,
+        address: '',
+        country_id: 0,
+        country: {
+            id: 0,
+            title: '',
+            code: '',
+            created_at: new Date(),
+            updated_at: new Date(),
+        },
+        city: '',
+        zipcode: '',
+        user_id: 0,
+        created_at: new Date(),
+        updated_at: new Date(),
+    };
+}
+
 export const AddressProvider: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => {
@@ -58,31 +79,10 @@ export const AddressProvider: React.FC<{ children: React.ReactNode }> = ({
                   ? AddressType[K] | undefined
                   : AddressType[K]
         ) => {
-            setAddress((prevAddress) => {
-                if (prevAddress) {
-                    return {
-                        ...prevAddress,
-                        [fieldName]: newValue,
-                    };
-                }
-                return {
-                    id: 0,
-                    address: '',
-                    country_id: 0,
-                    country: {
-                        id: 0,
-                        title: '',
-                        code: '',
-                        created_at: new Date(),
-                        updated_at: new Date(),
-                    },
-                    city: '',
-                    zipcode: '',
-                    user_id: 0,
-                    created_at: new Date(),
-                    updated_at: new Date(),
-                };
-            });
+            setAddress((prevAddress) => ({
+                ...(prevAddress ?? emptyAddress()),
+                [fieldName]: newValue,
+            }));
         },
         []
     );
