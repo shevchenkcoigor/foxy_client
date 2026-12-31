@@ -20,10 +20,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         localStorage.getItem('auth')
     );
 
-    const logout = () => {
+    const logout = useCallback(() => {
         googleLogout();
         window.dispatchEvent(new Event('logout'));
-    };
+    }, []);
 
     const setAuthAndStore = useCallback((value: string | null) => {
         setAuth(value);

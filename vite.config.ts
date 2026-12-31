@@ -1,14 +1,17 @@
-import {sentryVitePlugin} from '@sentry/vite-plugin';
-import {defineConfig} from 'vite';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [react(), sentryVitePlugin({
-        org: 'spiritecosse',
-        project: 'faithfishart-client',
-        telemetry: false, // disable telemetry
-    })],
+    plugins: [
+        react(),
+        sentryVitePlugin({
+            org: 'spiritecosse',
+            project: 'faithfishart-client',
+            telemetry: false, // disable telemetry
+        }),
+    ],
 
     define: {
         'process.env': process.env,
@@ -17,7 +20,7 @@ export default defineConfig({
 
     server: {
         host: true,
-        port: 5174
+        port: 5174,
     },
 
     preview: {
@@ -27,6 +30,6 @@ export default defineConfig({
     base: '/',
 
     build: {
-        sourcemap: true
-    }
+        sourcemap: true,
+    },
 });

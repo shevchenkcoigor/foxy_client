@@ -16,9 +16,6 @@ module.exports = {
             'warn',
             { allowConstantExport: true },
         ],
-        indent: ['error', 4],
-        quotes: ['error', 'single'],
-        semi: ['error', 'always'],
         'prefer-arrow-callback': ['error'],
         'no-unused-vars': 'off',
         '@typescript-eslint/no-unused-vars': [
