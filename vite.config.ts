@@ -1,3 +1,5 @@
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -13,8 +15,10 @@ export default defineConfig({
         }),
     ],
 
+    // One .env for all worktrees. A .env in the checkout is not read.
+    envDir: join(homedir(), '.config', 'foxy_client'),
+
     define: {
-        'process.env': process.env,
         'import.meta.env.PROJECT_NAME': JSON.stringify('Faithfishart'),
     },
 
