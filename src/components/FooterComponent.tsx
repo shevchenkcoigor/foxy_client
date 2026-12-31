@@ -86,7 +86,10 @@ export default function FooterComponent() {
                                     variant="body2"
                                     component={Link}
                                     to="/page/privacy-policy"
-                                    sx={{ color: 'white', textDecoration: 'underline' }}
+                                    sx={{
+                                        color: 'white',
+                                        textDecoration: 'underline',
+                                    }}
                                 >
                                     Privacy Policy
                                 </Typography>

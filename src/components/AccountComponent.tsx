@@ -40,7 +40,7 @@ const AccountComponent = () => {
             logout();
             setErrorMessage('Account deleted');
             navigate('/');
-        } catch (error) {
+        } catch {
             setErrorMessage("Couldn't delete account");
         } finally {
             setIsDeleting(false); // End deletion process
