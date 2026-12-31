@@ -1,6 +1,6 @@
 // GoogleLoginComponent.tsx
 import React from 'react';
-import LoginIcon from '@mui/icons-material/Login';
+import { Login as LoginIcon } from '@mui/icons-material';
 import IconButton from '@mui/material/IconButton';
 import { Modal, Typography } from '@mui/material';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';

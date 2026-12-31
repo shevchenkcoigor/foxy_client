@@ -17,6 +17,20 @@ module.exports = {
             { allowConstantExport: true },
         ],
         'prefer-arrow-callback': ['error'],
+        // These files are CommonJS: Vite 8 hands their default import over as
+        // the whole module object, and the page crashes at run time.
+        'no-restricted-imports': [
+            'error',
+            {
+                patterns: [
+                    {
+                        group: ['@mui/icons-material/*'],
+                        message:
+                            "Use a named import from '@mui/icons-material'.",
+                    },
+                ],
+            },
+        ],
         'no-unused-vars': 'off',
         '@typescript-eslint/no-unused-vars': [
             'error',

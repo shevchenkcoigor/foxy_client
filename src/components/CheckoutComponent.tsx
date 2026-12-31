@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import IconButton from '@mui/material/IconButton';
-import DeleteIcon from '@mui/icons-material/Delete';
+import {
+    Delete as DeleteIcon,
+    ExpandMore as ExpandMoreIcon,
+} from '@mui/icons-material';
 import Button from '@mui/material/Button';
 import { Link, useNavigate } from 'react-router-dom';
 import '../assets/basket.scss';
@@ -14,7 +17,6 @@ import {
     Grid,
     Typography,
 } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import AddressForm from './AddressForm';
 import { fetchData } from '../utils';
 import { FinancialDetailsType } from '../types';
