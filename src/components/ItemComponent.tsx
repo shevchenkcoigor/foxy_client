@@ -25,23 +25,8 @@ import { useCurrencyContext } from '../hooks/useCurrencyContext';
 import { useBasketItemContext } from '../hooks/useBasketItemContext';
 import LightGallery from 'lightgallery/react';
 import { LightGallery as LightGalleryCore } from 'lightgallery/lightgallery';
+import { GalleryItem } from 'lightgallery/lg-utils';
 import { useErrorContext } from '../hooks/useErrorContext';
-
-interface MediaLightGalleryType {
-    src?: string;
-    type?: string;
-    thumb: string;
-    video?: {
-        source: {
-            src: string;
-            type: string;
-        }[];
-        attributes: {
-            preload: boolean;
-            controls: boolean;
-        };
-    };
-}
 
 const ItemComponent = () => {
     const [item, setItem] = useState<ItemType>({} as ItemType);
@@ -52,7 +37,7 @@ const ItemComponent = () => {
     const [container, setContainer] = useState<HTMLElement | null>(null);
     const [conversionRate, setConversionRate] = useState(1);
     const { currency } = useCurrencyContext();
-    const [media, setMedia] = useState<MediaLightGalleryType[]>([]);
+    const [media, setMedia] = useState<GalleryItem[]>([]);
     const [shippingRate, setShippingRate] = useState<ShippingRateType>(
         {} as ShippingRateType
     );
@@ -146,7 +131,7 @@ const ItemComponent = () => {
                 .then((data) => {
                     data.image = data.media ? data.media[0].src : null;
                     if (data.media) {
-                        const newMedia: MediaLightGalleryType[] = [];
+                        const newMedia: GalleryItem[] = [];
 
                         for (const originalMedia of data.media) {
                             processMedia(originalMedia);
@@ -169,10 +154,13 @@ const ItemComponent = () => {
                                                 type: originalMedia.content_type,
                                             },
                                         ],
+                                        tracks: [],
+                                        // lightgallery declares an HTMLVideoElement here, but
+                                        // reads it as a map of <video> attributes.
                                         attributes: {
                                             preload: true,
                                             controls: true,
-                                        },
+                                        } as unknown as HTMLVideoElement,
                                     },
                                 });
                             }

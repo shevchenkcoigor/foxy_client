@@ -22,7 +22,12 @@ import { AddressProvider } from './components/AddressContext';
 import { OrderProvider } from './components/OrderContext';
 import SuccessOrderComponent from './components/SuccessOrderComponent';
 import PrivacyPolicyComponent from './components/PrivacyPolicyComponent';
-import { Slide, Snackbar, SnackbarCloseReason } from '@mui/material';
+import {
+    Slide,
+    SlideProps,
+    Snackbar,
+    SnackbarCloseReason,
+} from '@mui/material';
 import { UserProvider } from './components/UserContext';
 import { useErrorContext } from './hooks/useErrorContext';
 import { AuthProvider } from './components/AuthProvider';
@@ -50,7 +55,9 @@ function App() {
         [setErrorMessage]
     );
 
-    const SlideUpTransition = (props) => <Slide {...props} direction="up" />;
+    const SlideUpTransition = (props: SlideProps) => (
+        <Slide {...props} direction="up" />
+    );
 
     return (
         <AuthProvider>
