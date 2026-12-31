@@ -9,18 +9,20 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
-import MenuIcon from '@mui/icons-material/Menu';
+import {
+    Menu as MenuIcon,
+    ShoppingCart as ShoppingCartIcon,
+    Euro as EuroIcon,
+    AttachMoney as AttachMoneyIcon,
+    Logout as LogoutIcon,
+    Person as PersonIcon,
+} from '@mui/icons-material';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router-dom';
 import GoogleLoginComponent from './GoogleLoginComponent';
 import Badge from '@mui/material/Badge';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import EuroIcon from '@mui/icons-material/Euro';
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
-import LogoutIcon from '@mui/icons-material/Logout';
-import PersonIcon from '@mui/icons-material/Person';
 import { useCurrencyContext } from '../hooks/useCurrencyContext';
 import { useBasketItemContext } from '../hooks/useBasketItemContext';
 import { useUserContext } from '../hooks/useUserContext';

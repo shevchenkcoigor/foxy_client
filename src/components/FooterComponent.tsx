@@ -1,9 +1,11 @@
 import * as React from 'react';
-import FacebookRoundedIcon from '@mui/icons-material/FacebookRounded';
-import PinterestIcon from '@mui/icons-material/Pinterest';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import {
+    FacebookRounded as FacebookRoundedIcon,
+    Pinterest as PinterestIcon,
+    Twitter as TwitterIcon,
+    Instagram as InstagramIcon,
+    LinkedIn as LinkedInIcon,
+} from '@mui/icons-material';
 import { Box, Container, Divider, Typography } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Grid from '@mui/material/Grid';
