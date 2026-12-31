@@ -1,0 +1,38 @@
+name: CI
+
+# The only status check to require is `CI gate`, so jobs can be renamed or added
+# without touching the repository settings. Add every new job to its `needs`.
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  # the merge queue's run on the target branch plus the queued pull requests
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push makes an older, still running check of the same ref pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
+
+  # Always runs and fails unless every job before it succeeded: a skipped
+  # required check would count as passed.
+  gate:
+    name: CI gate
+    needs: [checks]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CHECKS: ${{ needs.checks.result }}
+        run: |
+          echo "checks: $CHECKS"
+          [ "$CHECKS" = success ]

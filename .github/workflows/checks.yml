@@ -1,0 +1,56 @@
+name: Checks
+
+# Reusable, so that a later release workflow can run the same checks before it
+# builds. ci.yml calls it for pull requests, `dev` and `main`.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # eslint covers only ts and tsx; this also checks the styles
+      - run: npx prettier --check src
+
+  build:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # vite build does not check types
+      - run: npm run type-check
+      # no VITE_* variables and no Sentry token: nothing is uploaded
+      - run: npm run build
+
+  # A newly published advisory can turn this red without any change in the code.
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm audit --audit-level=high
