@@ -91,8 +91,7 @@ const CheckoutComponent = () => {
         setIsButtonDisabled(isDisabled);
     }, [address]);
 
-    const googlePayConfig = {
-        environment: import.meta.env.VITE_APP_GOOGLE_PAY_ENV,
+    const googlePayConfig: google.payments.api.PaymentDataRequest = {
         apiVersion: 2,
         apiVersionMinor: 0,
         allowedPaymentMethods: [
