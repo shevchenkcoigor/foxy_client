@@ -5,6 +5,19 @@ description: Use when launching or running the foxy_client dev server — covers
 
 # Running foxy_client
 
+## Environment
+
+Variables come from `~/.config/foxy_client/.env`, one file shared by all worktrees (`envDir` in `vite.config.ts`).
+A `.env` in the checkout is not read. Create the file once:
+
+```bash
+mkdir -p ~/.config/foxy_client
+cp -n .env.example ~/.config/foxy_client/.env   # then fill in the values
+chmod 600 ~/.config/foxy_client/.env
+```
+
+To override one value for a run: `VITE_APP_SERVER_URL=http://localhost:8000 npm run dev`.
+
 ## Dev server
 
 ```bash
