@@ -68,10 +68,7 @@ npm run dev
 
 CLI `--port` takes precedence over `vite.config.ts`. Always use plain `npm run dev` so the configured port is respected.
 
-## Sentry warnings on startup
+## Sentry
 
-The following warnings are harmless — `VITE_APP_SENTRY_DSN` is intentionally empty in development:
-
-```
-[sentry-vite-plugin] Warning: No auth token provided.
-```
+`VITE_APP_SENTRY_DSN` is intentionally empty in development. With it empty the Sentry Vite plugin is not loaded, and a
+build uploads nothing. A build with a DSN is a release build and uploads source maps (needs `SENTRY_AUTH_TOKEN`).

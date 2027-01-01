@@ -26,7 +26,7 @@ jobs:
       - run: npx prettier --check src
 
   build:
-    name: Type check and build
+    name: Type check, test and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +39,8 @@ jobs:
       - run: npm ci
       # vite build does not check types
       - run: npm run type-check
-      # no VITE_* variables and no Sentry token: nothing is uploaded
+      - run: npm test
+      # no Sentry DSN, so this is not a release build: nothing is uploaded
       - run: npm run build
 
   # A newly published advisory can turn this red without any change in the code.
