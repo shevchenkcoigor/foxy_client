@@ -1,20 +1,6 @@
-import React, { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLogoutListener } from '../hooks/useLogoutListener';
-
-// Correctly define the context type
-export const LoginPopupContext = React.createContext<{
-    showLoginPopup: boolean;
-    setShowLoginPopup: Dispatch<SetStateAction<boolean>>;
-    setShowLoginPopupAndStore: (popup: boolean) => void;
-}>({
-    showLoginPopup: false,
-    setShowLoginPopup: () => {
-        // No-op placeholder function
-    },
-    setShowLoginPopupAndStore: () => {
-        // No-op placeholder function
-    },
-});
+import { LoginPopupContext } from '../contexts/LoginPopupContext';
 
 export const LoginPopupProvider: React.FC<{ children: React.ReactNode }> = ({
     children,

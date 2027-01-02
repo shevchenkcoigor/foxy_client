@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { LoginPopupContext } from '../components/LoginPopupContext';
+import { LoginPopupContext } from '../contexts/LoginPopupContext';
 
 export const useLoginPopupContext = () => {
     const context = useContext(LoginPopupContext);

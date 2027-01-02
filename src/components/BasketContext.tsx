@@ -1,22 +1,7 @@
-import React, {
-    Dispatch,
-    SetStateAction,
-    useCallback,
-    useMemo,
-    useState,
-} from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { BasketType } from '../types';
 import { useLogoutListener } from '../hooks/useLogoutListener';
-
-export const BasketContext = React.createContext<{
-    basket: BasketType | null;
-    setBasket: Dispatch<SetStateAction<BasketType | null>>;
-    setBasketAndStore: (value: BasketType | null) => void;
-}>({
-    basket: null,
-    setBasket: () => {},
-    setBasketAndStore: () => {},
-});
+import { BasketContext } from '../contexts/BasketContext';
 
 export const BasketProvider: React.FC<{ children: React.ReactNode }> = ({
     children,

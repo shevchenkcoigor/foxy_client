@@ -16,7 +16,7 @@ import Box from '@mui/material/Box';
 import PopupState, { bindPopover, bindTrigger } from 'material-ui-popup-state';
 import '../assets/basket.scss';
 import Loading from './Loading';
-import { StyledLink } from './CustomTheme';
+import { StyledLink } from './StyledLink';
 import { useBasketItemContext } from '../hooks/useBasketItemContext';
 import { useErrorContext } from '../hooks/useErrorContext';
 import { useUserContext } from '../hooks/useUserContext';

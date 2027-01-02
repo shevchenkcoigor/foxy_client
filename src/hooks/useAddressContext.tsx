@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { AddressContext } from '../components/AddressContext';
+import { AddressContext } from '../contexts/AddressContext';
 
 export const useAddressContext = () => {
     const context = useContext(AddressContext);

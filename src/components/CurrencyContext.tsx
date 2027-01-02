@@ -1,13 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-
-interface CurrencyContextProps {
-    currency: string;
-    setCurrency: (currency: string) => void;
-}
-
-export const CurrencyContext = React.createContext<
-    CurrencyContextProps | undefined
->(undefined);
+import { CurrencyContext } from '../contexts/CurrencyContext';
 
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({
     children,

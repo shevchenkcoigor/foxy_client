@@ -5,20 +5,7 @@ import { useBasketContext } from '../hooks/useBasketContext';
 import { useLoginPopupContext } from '../hooks/useLoginPopupContext';
 import { useErrorContext } from '../hooks/useErrorContext';
 import { useLogoutListener } from '../hooks/useLogoutListener';
-
-interface BasketItemContextProps {
-    basketItems: BasketItemType[];
-    setBasketItems: (items: BasketItemType[]) => void;
-    setBasketItemsAndStore: (items: BasketItemType[]) => void;
-    setBasketItemAndStore: (item: BasketItemType) => void;
-    addToBasket: (item: ItemType) => void;
-    removeFromBasket: (item: ItemType) => void;
-    isInBasket: (item: ItemType) => boolean;
-}
-
-export const BasketItemContext = React.createContext<
-    BasketItemContextProps | undefined
->(undefined);
+import { BasketItemContext } from '../contexts/BasketItemContext';
 
 export const BasketItemProvider: React.FC<{ children: React.ReactNode }> = ({
     children,
