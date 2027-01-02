@@ -1,21 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { UserType } from '../types';
 import { useLogoutListener } from '../hooks/useLogoutListener';
-
-interface UserContextProps {
-    user: UserType | null;
-    setUser: React.Dispatch<React.SetStateAction<UserType | null>>;
-    setUserAndStore: (user: UserType | null) => void;
-}
-
-const defaultUserContext: UserContextProps = {
-    user: null,
-    setUser: () => {},
-    setUserAndStore: () => {},
-};
-
-export const UserContext =
-    React.createContext<UserContextProps>(defaultUserContext);
+import { UserContext } from '../contexts/UserContext';
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
     children,

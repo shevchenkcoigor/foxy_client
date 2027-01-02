@@ -1,37 +1,7 @@
-import React, {
-    Dispatch,
-    SetStateAction,
-    useCallback,
-    useMemo,
-    useState,
-} from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { AddressType, CountryType } from '../types';
 import { useLogoutListener } from '../hooks/useLogoutListener';
-
-export const AddressContext = React.createContext<{
-    address: AddressType | null;
-    setAddress: Dispatch<SetStateAction<AddressType | null>>;
-    setAddressAndStore: (value: AddressType | null) => void;
-    updateAddressField: <K extends keyof AddressType>(
-        fieldName: K,
-        newValue: AddressType[K] extends CountryType
-            ? CountryType | null
-            : AddressType[K] extends number
-              ? AddressType[K] | undefined
-              : AddressType[K]
-    ) => void;
-}>({
-    address: null,
-    setAddress: () => {
-        // No-op placeholder function
-    },
-    setAddressAndStore: () => {
-        // No-op placeholder function
-    },
-    updateAddressField: () => {
-        // No-op placeholder function
-    },
-});
+import { AddressContext } from '../contexts/AddressContext';
 
 /** The address a buyer starts from when none is saved. */
 function emptyAddress(): AddressType {

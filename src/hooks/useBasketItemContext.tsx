@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { BasketItemContext } from '../components/BasketItemContext';
+import { BasketItemContext } from '../contexts/BasketItemContext';
 
 export const useBasketItemContext = () => {
     const context = useContext(BasketItemContext);

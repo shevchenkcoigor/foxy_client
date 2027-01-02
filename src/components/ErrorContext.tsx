@@ -1,13 +1,5 @@
-import React, { createContext, useMemo, useState } from 'react';
-
-interface ErrorContextType {
-    errorMessage: string;
-    setErrorMessage: (message: string) => void;
-}
-
-export const ErrorContext = createContext<ErrorContextType | undefined>(
-    undefined
-);
+import React, { useMemo, useState } from 'react';
+import { ErrorContext } from '../contexts/ErrorContext';
 
 export const ErrorProvider: React.FC<{ children: React.ReactNode }> = ({
     children,

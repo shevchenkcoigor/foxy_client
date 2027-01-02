@@ -56,8 +56,7 @@ const CheckoutComponent = () => {
     const [previousAddress] = useState(address);
     const [paying, setPaying] = useState(false);
     const googlePayEnvironment = import.meta.env.VITE_APP_GOOGLE_PAY_ENV as
-        | 'TEST'
-        | 'PRODUCTION';
+        'TEST' | 'PRODUCTION';
 
     useEffect(() => {
         const fetchFinancialDetails = async () => {
